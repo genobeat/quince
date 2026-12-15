@@ -68,7 +68,7 @@ wishes wall stays hidden until there are messages; copy the nice ones into
 ## Hosting on your own domain
 
 The site lives at **jacquelinexv.com**. The domain is registered at
-Namecheap, its DNS runs on Cloudflare, and Cloudflare Pages (free) serves
+Namecheap, its DNS runs on Cloudflare, and a free Cloudflare Worker serves
 this folder straight from GitHub.
 
 1. **Add the domain to Cloudflare.** In a free Cloudflare account choose
@@ -78,19 +78,20 @@ this folder straight from GitHub.
    next to `jacquelinexv.com` → *Nameservers* → *Custom DNS*. Paste the two
    Cloudflare nameservers and save (the green check). Cloudflare emails you
    when the domain is active, usually within an hour.
-3. **Create the site.** Cloudflare → *Workers & Pages* → *Create* → *Pages* →
-   *Connect to Git* (or *Import an existing Git repository*), choose the
-   `quince` repository, then:
+3. **Create the site.** Cloudflare → *Workers & Pages* → *Create* → connect the
+   `quince` repository on GitHub. Cloudflare sets it up as a Worker with
+   static files. In its *Settings → Build*:
    - **Production branch:** the branch that has this `jacqueline/` folder
-   - **Framework preset:** None
-   - **Build command:** leave empty
-   - **Build output directory:** `jacqueline`
+   - **Root directory:** `jacqueline` (with `/` it publishes Ashley's site
+     from the repository root instead)
+   - **Build command:** none
+   - **Deploy command:** `npx wrangler deploy`
 
-   Deploy. It goes live first at a free `*.pages.dev` address.
-4. **Attach the domain.** In the Pages project: *Custom domains* → *Set up a
-   custom domain* → `jacquelinexv.com` → activate. Repeat for
-   `www.jacquelinexv.com`. Cloudflare adds the DNS records and the HTTPS
-   certificate itself; allow a few minutes.
+   It goes live first at a free `*.workers.dev` address.
+4. **Attach the domain.** In the Worker: *Settings → Domains & Routes → Add →
+   Custom domain*, choose `jacquelinexv.com`, leave *Subdomain* empty, enable
+   for *Production*, and add it. Do it again with `www` as the subdomain.
+   Cloudflare adds the DNS records and the HTTPS certificate itself.
 
 From then on every push to that branch republishes the site on its own.
 Only the `jacqueline/` folder is served, so Ashley's files stay off this
