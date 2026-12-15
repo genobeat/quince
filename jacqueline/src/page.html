@@ -177,6 +177,7 @@ a { color: var(--metal-2); }
 .boots { display: block; margin: 0 auto 1.2rem; width: clamp(150px, 42vw, 200px); height: auto; overflow: visible; }
 .boots .sway { transform-origin: 76px 92px; animation: sway 7s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.rider { display: block; margin: 0 auto 0.6rem; width: clamp(240px, 70vw, 340px); height: auto; overflow: visible; }
 .letter-sprig { display: block; width: 74px; height: 22px; margin: 0 auto 0.25rem; }
 .footer-boots { width: 92px; margin-bottom: 0.6rem; }
 .signoff { font-family: var(--display); font-size: clamp(2rem, 8vw, 2.6rem); color: var(--foil); line-height: 1.2; }
@@ -1072,6 +1073,51 @@ body.gated { overflow: hidden; }
       <use href="#bloom" transform="translate(18 14) scale(0.5)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1"/>
       <use href="#bloom" transform="translate(56 14) scale(0.5)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1"/>
     </symbol>
+    <linearGradient id="rider-fill" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="360" y2="290">
+      <stop offset="0" stop-color="#A3CBEE"/><stop offset="1" stop-color="#2F5A8C"/>
+    </linearGradient>
+    <!-- a cowgirl riding at a trot; drawn for this page -->
+    <symbol id="cowgirl-rider" viewBox="0 0 400 320">
+      <use href="#star" transform="translate(70 70) scale(2.1)" fill="url(#silver-fill)" stroke="#3F6E9F" stroke-width="0.4"/>
+      <g fill="#8FBCE6"><circle cx="98" cy="42" r="2"/><circle cx="46" cy="104" r="1.6"/><circle cx="352" cy="44" r="2"/><circle cx="374" cy="70" r="1.4"/></g>
+      <g fill="url(#rider-fill)"><!-- tail -->
+<path d="M140 110 C118 118 100 136 88 156 C80 170 70 182 56 192 C74 188 88 178 98 166 C96 182 92 196 84 210 C100 198 108 180 114 162 C118 150 126 136 140 124 Z"/>
+<path d="M146 106 C126 104 108 112 96 126 C80 144 66 160 40 172 C60 172 74 166 86 158 C76 174 62 186 44 194 C68 192 86 180 100 166 C96 180 88 192 76 202 C100 192 114 174 122 156 C128 142 136 128 148 120 Z"/>
+<!-- body -->
+<path d="M150 104 C168 96 198 100 222 98 C238 97 252 92 264 88 C284 84 298 100 302 122 C304 136 302 150 296 162 C290 172 280 178 268 180 C248 182 222 180 200 180 C186 180 174 178 164 174 C148 166 136 156 132 140 C130 124 136 112 150 104 Z"/>
+<!-- neck -->
+<path d="M258 92 C272 78 290 64 306 54 C314 50 322 52 326 58 L338 96 C330 104 322 110 316 118 C310 130 306 146 302 160 C294 140 280 118 258 92 Z"/>
+<!-- head -->
+<path d="M314 54 C322 50 332 54 338 62 C348 76 358 90 368 104 C374 112 376 120 372 125 C368 130 360 130 354 127 C346 123 338 118 332 112 C324 106 318 100 316 92 C312 80 310 64 314 54 Z"/>
+<path d="M316 54 L314 38 L324 52 Z"/><path d="M324 54 L326 40 L332 58 Z"/>
+<!-- mane -->
+<path d="M316 56 C306 44 292 40 278 42 C288 46 294 50 298 56 C286 52 272 54 260 60 C274 62 284 64 292 66 C280 70 268 76 256 84 C272 84 286 78 298 70 C292 78 284 86 276 92 C292 88 304 76 312 64 Z"/>
+<path d="M312 54 C296 48 282 52 268 60 C258 66 250 70 240 72 C252 76 262 74 272 70 C262 80 252 86 240 90 C256 92 268 86 278 78 C272 88 264 94 256 98 C272 96 284 86 292 76 C298 68 306 60 316 58 Z"/>
+<path d="M314 52 C300 54 288 62 276 72 C268 78 262 86 254 90 C262 92 270 88 276 84 C270 94 262 100 254 104 C266 104 276 96 284 88 C282 96 278 102 272 108 C284 104 292 94 298 84 C304 74 310 66 318 60 Z"/>
+<!-- front leg, supporting -->
+<path d="M264 164 C268 186 272 206 274 226 C276 232 276 238 276 246 C276 254 276 260 274 266 C272 272 270 276 268 280 L286 281 C286 276 285 272 285 266 C285 258 286 250 287 242 C288 234 288 228 289 222 C291 204 293 186 294 166 Z"/>
+<!-- front leg, raised -->
+<path d="M280 156 C298 170 314 184 328 196 C337 203 339 212 335 220 C332 227 332 234 334 240 C335 246 331 251 325 253 L313 253 C316 249 320 246 322 242 C322 236 321 229 322 222 C310 212 294 200 278 188 Z"/>
+<!-- hind leg, reaching forward -->
+<path d="M180 164 C188 182 196 196 202 208 C206 216 206 222 206 228 C208 240 212 252 216 262 C218 268 220 274 220 279 L239 280 C236 273 232 267 230 260 C226 250 222 238 220 226 C220 214 220 196 222 170 Z"/>
+<!-- hind leg, pushing back -->
+<path d="M136 146 C144 170 144 190 138 204 C134 212 130 218 124 226 C118 234 112 242 106 250 C102 256 98 262 95 267 L110 269 C114 263 118 257 124 251 C132 241 140 231 146 222 C156 206 164 190 170 172 Z"/>
+<!-- rider: boot, leg, torso, arm, head, hat, hair -->
+<path d="M238 178 L242 196 L262 199 L262 192 L250 189 L248 176 Z"/>
+<path d="M216 100 C226 102 236 108 244 118 C252 130 252 152 248 186 L238 186 C238 160 236 140 230 126 C224 118 216 112 210 106 Z"/>
+<path d="M212 104 C208 86 210 66 216 50 C220 42 228 38 236 40 C242 42 246 50 246 60 C246 74 244 88 240 102 Z"/>
+<path d="M240 50 C246 58 252 68 256 76 C262 78 270 80 280 82 L280 88 C268 88 258 88 250 86 C244 78 238 68 234 60 Z"/>
+<path d="M226 40 C226 34 226 28 230 24 C234 20 240 20 244 24 C246 26 246 28 246 30 L250 34 L246 36 C246 40 242 42 238 42 Z"/>
+<path d="M222 16 C224 8 230 4 236 6 C240 8 244 8 248 6 C252 8 252 14 252 18 Z"/>
+<path d="M210 18 C220 22 246 22 264 14 C262 20 250 24 236 24 C224 24 214 22 210 18 Z"/>
+<path d="M228 24 C220 26 212 30 204 32 C192 34 178 34 166 40 C180 40 190 40 198 38 C186 46 172 50 158 52 C174 54 188 50 200 44 C194 52 184 58 174 62 C190 62 204 54 214 44 C210 52 206 58 200 64 C214 58 222 48 226 38 Z"/>
+</g>
+      <path d="M279 85 C306 92 334 106 360 120" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.3"/>
+      <path d="M30 288 C120 280 280 280 372 288" fill="none" stroke="#AEB8C4" stroke-width="1.6"/>
+      <use href="#leaf" transform="translate(56 286) rotate(-150) scale(1)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(344 286) rotate(-30) scale(1)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(180 284) rotate(-120) scale(0.7)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(300 284) rotate(-60) scale(0.7)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/>
+      <use href="#bloom" transform="translate(44 286) scale(1.1) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="0.73"/><use href="#bloom" transform="translate(64 290) scale(0.8) rotate(0)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1.00"/><use href="#bloom" transform="translate(356 286) scale(1.1) rotate(20)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="0.73"/><use href="#bloom" transform="translate(336 290) scale(0.8) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.00"/>
+      <use href="#bloom" transform="translate(160 286) scale(0.65) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.23"/><use href="#bloom" transform="translate(250 287) scale(0.6) rotate(0)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1.33"/><use href="#bloom" transform="translate(196 288) scale(0.5) rotate(0)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1.60"/><use href="#bloom" transform="translate(312 286) scale(0.55) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.45"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -1117,8 +1163,8 @@ body.gated { overflow: hidden; }
   <!-- ===== HERO ===== -->
   <section class="hero">
     <div class="wrap center">
-      <svg class="boots" viewBox="0 0 160 190" role="img" aria-label="Bota vaquera con flores">
-        <use href="#boot-bouquet"/>
+      <svg class="rider" viewBox="0 0 400 320" role="img" aria-label="Vaquera a caballo">
+        <use href="#cowgirl-rider"/>
       </svg>
       <span id="seal-initials" hidden></span>
 
