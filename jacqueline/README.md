@@ -67,25 +67,30 @@ wishes wall stays hidden until there are messages; copy the nice ones into
 
 ## Hosting on your own domain
 
-The plan uses Cloudflare for both: Cloudflare Pages (free) serves this folder
-straight from GitHub, and Cloudflare Registrar sells the domain at cost
-(about $10–11 a year for a `.com`). With both in one account the domain
-connects with no DNS editing.
+The site lives at **jacquelinexv.com**. The domain is registered at
+Namecheap, its DNS runs on Cloudflare, and Cloudflare Pages (free) serves
+this folder straight from GitHub.
 
-1. **Create a free Cloudflare account** at dash.cloudflare.com.
-2. **Buy the domain.** *Domain Registration → Register Domains*, search a
-   name such as `losxvdejacqueline.com`, and buy it.
-3. **Create the site.** *Workers & Pages → Create → Pages → Connect to Git*,
-   authorize GitHub, choose the `quince` repository, then:
+1. **Add the domain to Cloudflare.** In a free Cloudflare account choose
+   *Add a domain*, enter `jacquelinexv.com`, pick the Free plan, and skip any
+   records it offers to import. Cloudflare shows two nameservers.
+2. **Point Namecheap at Cloudflare.** Namecheap → *Domain List* → *Manage*
+   next to `jacquelinexv.com` → *Nameservers* → *Custom DNS*. Paste the two
+   Cloudflare nameservers and save (the green check). Cloudflare emails you
+   when the domain is active, usually within an hour.
+3. **Create the site.** Cloudflare → *Workers & Pages* → *Create* → *Pages* →
+   *Connect to Git* (or *Import an existing Git repository*), choose the
+   `quince` repository, then:
    - **Production branch:** the branch that has this `jacqueline/` folder
    - **Framework preset:** None
    - **Build command:** leave empty
    - **Build output directory:** `jacqueline`
 
-   Save and deploy. It goes live at a free `*.pages.dev` address first.
-4. **Attach the domain.** In the new project open *Custom domains → Set up a
-   custom domain*, enter the domain, and confirm. Add `www.` the same way.
-   HTTPS is issued automatically within a few minutes.
+   Deploy. It goes live first at a free `*.pages.dev` address.
+4. **Attach the domain.** In the Pages project: *Custom domains* → *Set up a
+   custom domain* → `jacquelinexv.com` → activate. Repeat for
+   `www.jacquelinexv.com`. Cloudflare adds the DNS records and the HTTPS
+   certificate itself; allow a few minutes.
 
 From then on every push to that branch republishes the site on its own.
 Only the `jacqueline/` folder is served, so Ashley's files stay off this
