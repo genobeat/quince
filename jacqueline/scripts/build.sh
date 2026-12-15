@@ -16,6 +16,7 @@ OUT="index.html"
 
 TITLE_LINE="$(grep -m1 '<title>' "$SRC")"
 THEME="$(grep -m1 -oE -- '--midnight: *#[0-9A-Fa-f]{6}' "$SRC" | grep -oE '#[0-9A-Fa-f]{6}')"
+SITE_URL="https://jacquelinexv.com/"
 DESCRIPTION="Los XV años de Jacqueline Marie Gonzales · 29 de mayo de 2027 · Bakersfield, CA. Itinerario, ubicación y confirmación de asistencia."
 
 {
@@ -41,6 +42,8 @@ DESCRIPTION="Los XV años de Jacqueline Marie Gonzales · 29 de mayo de 2027 · 
 <meta name="theme-color" content="${THEME}">
 <meta name="description" content="${DESCRIPTION}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${SITE_URL}">
+<link rel="canonical" href="${SITE_URL}">
 <meta property="og:description" content="${DESCRIPTION}">
 ${TITLE_LINE}
 <meta property="og:title" content="$(printf '%s' "$TITLE_LINE" | sed -e 's|<title>||' -e 's|</title>||')">
