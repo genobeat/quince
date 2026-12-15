@@ -113,6 +113,30 @@ body {
 
 .page { position: relative; z-index: 1; }
 
+/* A soft band of light that drifts across the page now and then */
+.shimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.0) 42%,
+    rgba(255, 255, 255, 0.9) 48%,
+    rgba(225, 240, 253, 0.8) 51%,
+    rgba(255, 255, 255, 0.0) 57%,
+    transparent 62%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 150% 0;
+  animation: shimmer 11s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes shimmer {
+  0%   { background-position: 150% 0; }
+  55%  { background-position: -50% 0; }
+  100% { background-position: -50% 0; }
+}
+
 /* ---------- shared layout ---------- */
 .wrap {
   width: 100%;
@@ -204,7 +228,7 @@ a { color: var(--metal-2); }
 @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 .rider { display: block; margin: 0 auto 0.6rem; width: clamp(240px, 70vw, 340px); height: auto; overflow: visible; }
 .letter-sprig { display: block; width: 74px; height: 22px; margin: 0 auto 0.25rem; }
-.footer-boots { width: 92px; margin-bottom: 0.6rem; }
+.footer-shoe { display: block; width: 150px; height: auto; margin: 0 auto 0.4rem; overflow: visible; }
 .signoff { font-family: var(--display); font-size: clamp(2rem, 8vw, 2.6rem); color: var(--foil); line-height: 1.2; }
 
 /* ---------- small western touches ---------- */
@@ -1101,6 +1125,14 @@ body.gated { overflow: hidden; }
     <linearGradient id="rider-fill" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="360" y2="290">
       <stop offset="0" stop-color="#A3CBEE"/><stop offset="1" stop-color="#2F5A8C"/>
     </linearGradient>
+    <symbol id="lucky-horseshoe" viewBox="0 0 200 160">
+  <path d="M60 150 C40 120 40 60 70 32 C88 16 112 16 130 32 C160 60 160 120 140 150 L126 150 C142 122 142 70 120 46 C108 34 92 34 80 46 C58 70 58 122 74 150 Z" fill="url(#silver-fill)" stroke="#6E7C8C" stroke-width="1"/><rect x="54.4" y="107" width="3.2" height="6" rx="1.2" transform="rotate(8 56 110)" fill="#8E9BAA"/><rect x="52.4" y="81" width="3.2" height="6" rx="1.2" transform="rotate(0 54 84)" fill="#8E9BAA"/><rect x="60.4" y="55" width="3.2" height="6" rx="1.2" transform="rotate(-28 62 58)" fill="#8E9BAA"/><rect x="136.4" y="55" width="3.2" height="6" rx="1.2" transform="rotate(28 138 58)" fill="#8E9BAA"/><rect x="144.4" y="81" width="3.2" height="6" rx="1.2" transform="rotate(0 146 84)" fill="#8E9BAA"/><rect x="142.4" y="107" width="3.2" height="6" rx="1.2" transform="rotate(-8 144 110)" fill="#8E9BAA"/>
+  <g fill="none" stroke="#97A8B8" stroke-width="1.4" stroke-linecap="round"><path d="M100 150 Q96 110 86 80"/><path d="M100 150 Q102 100 106 64"/><path d="M100 150 Q108 118 118 94"/><path d="M100 150 Q92 126 80 112"/></g>
+  <use href="#leaf" transform="translate(92 110) rotate(-130) scale(0.8)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(104 100) rotate(-50) scale(0.8)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(110 124) rotate(-20) scale(0.7)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(90 132) rotate(-160) scale(0.7)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/>
+  <use href="#bloom" transform="translate(86 80) scale(1.0) rotate(0)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="0.80"/><use href="#bloom" transform="translate(106 64) scale(1.2) rotate(20)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="0.67"/><use href="#bloom" transform="translate(118 94) scale(0.9) rotate(10)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="0.89"/><use href="#bloom" transform="translate(80 112) scale(0.8) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.00"/><use href="#bloom" transform="translate(96 92) scale(0.55) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.45"/>
+  <use href="#leaf" transform="translate(64 150) rotate(-150) scale(0.8)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#leaf" transform="translate(136 150) rotate(-30) scale(0.8)" fill="#B9C6D2" stroke="#8E9BAA" stroke-width="0.6"/><use href="#bloom" transform="translate(56 148) scale(0.75) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.07"/><use href="#bloom" transform="translate(144 148) scale(0.75) rotate(0)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1.07"/><use href="#bloom" transform="translate(70 152) scale(0.55) rotate(0)" fill="#FFFFFF" stroke="#9FB0C2" stroke-width="1.45"/><use href="#bloom" transform="translate(130 152) scale(0.55) rotate(0)" fill="#A9D0F2" stroke="#6F9FD0" stroke-width="1.45"/>
+  <use href="#star" transform="translate(100 12) scale(1.2)" fill="url(#silver-fill)" stroke="#3F6E9F" stroke-width="0.50"/><circle cx="78" cy="14" r="1" fill="#8FBCE6"/><circle cx="122" cy="14" r="1" fill="#8FBCE6"/>
+</symbol>
     <!-- a cowgirl riding at a trot; drawn for this page -->
     <symbol id="cowgirl-rider" viewBox="0 0 400 320">
       <use href="#star" transform="translate(70 70) scale(2.1)" fill="url(#silver-fill)" stroke="#3F6E9F" stroke-width="0.4"/>
@@ -1148,6 +1180,7 @@ body.gated { overflow: hidden; }
 
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="ground" aria-hidden="true"></div>
+<div class="shimmer" aria-hidden="true"></div>
 
 <div class="gate" id="gate">
   <div class="langswitch gate-lang" role="group" aria-label="Idioma / Language">
@@ -1459,7 +1492,7 @@ body.gated { overflow: hidden; }
   <audio id="song" loop preload="auto"></audio>
 
   <footer>
-    <svg class="boots footer-boots" viewBox="0 0 160 190" aria-hidden="true"><use href="#boot-bouquet"/></svg>
+    <svg class="footer-shoe" viewBox="0 0 200 160" aria-hidden="true"><use href="#lucky-horseshoe"/></svg>
     <div class="signoff" id="signoff">Con cariño, Jacqueline</div>
     <div class="hashtag" id="hashtag" hidden></div>
     <p class="footnote" id="hashtag-note" data-i18n="footer.note" hidden>Comparte tus fotos de la noche con este hashtag.</p>
@@ -1822,13 +1855,48 @@ const MAIN  = MASS || PARTY;          // whichever moment opens the day
 const DEADLINE = parseLocal(CONFIG.rsvpBy);
 
 /* ============================================================
-   4. Ambient gold dust
+   4. Ambient dust and sparkles
    ============================================================ */
 (function dust() {
   const canvas = $("#dust");
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let motes = [], w = 0, h = 0, raf = null;
+  let motes = [], glints = [], w = 0, h = 0, raf = null;
+
+  function placeGlint(g) {
+    g.x = Math.random() * w;
+    g.y = Math.random() * h;
+    g.size = Math.random() * 6 + 5;
+    g.t = 0;
+    g.life = Math.random() * 160 + 140;        // frames from appear to gone
+    g.wait = Math.random() * 240;              // frames before it appears
+    return g;
+  }
+
+  // A four-point star with a soft halo, brightest at its centre.
+  function sparkle(x, y, size, alpha) {
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, size * 1.6);
+    halo.addColorStop(0, "rgba(255, 255, 255, " + (0.9 * alpha).toFixed(3) + ")");
+    halo.addColorStop(0.35, "rgba(143, 188, 230, " + (0.55 * alpha).toFixed(3) + ")");
+    halo.addColorStop(1, "rgba(170, 207, 242, 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, size * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    const k = size * 0.16;
+    ctx.beginPath();
+    ctx.moveTo(x, y - size);
+    ctx.quadraticCurveTo(x + k, y - k, x + size, y);
+    ctx.quadraticCurveTo(x + k, y + k, x, y + size);
+    ctx.quadraticCurveTo(x - k, y + k, x - size, y);
+    ctx.quadraticCurveTo(x - k, y - k, x, y - size);
+    ctx.fillStyle = "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
+    ctx.strokeStyle = "rgba(79, 128, 182, " + (0.95 * alpha).toFixed(3) + ")";
+    ctx.lineWidth = 0.9;
+    ctx.fill();
+    ctx.stroke();
+  }
 
   function seed() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1849,6 +1917,14 @@ const DEADLINE = parseLocal(CONFIG.rsvpBy);
         speed: Math.random() * 0.014 + 0.004
       });
     }
+    const glintCount = Math.round(Math.min(40, (w * h) / 15000));
+    glints = [];
+    for (let i = 0; i < glintCount; i++) {
+      const g = placeGlint({});
+      g.t = Math.random() * g.life;            // start mid-twinkle, not all at once
+      g.wait = 0;
+      glints.push(g);
+    }
   }
 
   function paint(animate) {
@@ -1867,6 +1943,20 @@ const DEADLINE = parseLocal(CONFIG.rsvpBy);
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(111, 159, 208, " + (m.a * twinkle).toFixed(3) + ")";
       ctx.fill();
+    }
+    for (const g of glints) {
+      if (animate) {
+        if (g.wait > 0) { g.wait -= 1; continue; }
+        g.t += 1;
+        if (g.t >= g.life) { placeGlint(g); continue; }
+      }
+      // quick to brighten, slower to fade, with a little flicker at the peak
+      const u = animate ? g.t / g.life : 0.5;
+      const rise = Math.pow(Math.sin(Math.PI * u), 3);
+      const flicker = animate ? 0.85 + 0.15 * Math.sin(g.t * 0.35) : 1;
+      const alpha = rise * flicker;
+      if (alpha < 0.02) continue;
+      sparkle(g.x, g.y, g.size * (0.6 + 0.4 * rise), alpha);
     }
     if (animate) raf = requestAnimationFrame(() => paint(true));
   }
