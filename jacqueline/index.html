@@ -1287,7 +1287,7 @@ body.gated { overflow: hidden; }
 
           <div class="field" id="guests-field">
             <label for="f-guests" data-i18n="rsvp.guests">Número de personas (incluyéndote)</label>
-            <input type="number" id="f-guests" name="guests" min="1" max="3" step="1" value="1" inputmode="numeric">
+            <input type="number" id="f-guests" name="guests" min="1" step="1" value="1" inputmode="numeric">
             <p class="notice" id="no-kids" data-i18n="rsvp.noKids">Evento solo para adultos. Gracias por comprender.</p>
           </div>
 
@@ -1443,7 +1443,7 @@ const CONFIG = {
     "photos/photo3.jpg"
   ],
 
-  maxGuests: 4,         // the largest party a single RSVP may confirm
+  maxGuests: null,      // the largest party one RSVP may confirm; null = no limit
   adultsOnly: false,    // true shows "Adults only" under the party size
 
   // Messages for the wishes wall, added by hand as replies come in.
@@ -1532,6 +1532,7 @@ const T = {
     "rsvp.namePh": "Como aparece en tu invitación",
     "rsvp.attending": "¿Nos acompañas?",
     "rsvp.guests": "Número de personas (incluyéndote, máx. {max})",
+    "rsvp.guestsOpen": "Número de personas (incluyéndote)",
     "rsvp.noKids": "Evento solo para adultos. Gracias por comprender.",
     "rsvp.yes": "Ahí estaré", "rsvp.no": "No podré ir",
     "rsvp.song": "Canción que te haría bailar",
@@ -1608,6 +1609,7 @@ const T = {
     "rsvp.namePh": "As it appears on your invitation",
     "rsvp.attending": "Will you join us?",
     "rsvp.guests": "How many in your party, including you (max {max})",
+    "rsvp.guestsOpen": "How many in your party, including you",
     "rsvp.noKids": "Adults only. Thank you for understanding.",
     "rsvp.yes": "I'll be there", "rsvp.no": "I can't make it",
     "rsvp.song": "A song that would get you dancing",
@@ -1988,7 +1990,7 @@ function applyLanguage() {
 
   $$("[data-i18n]").forEach((node) => {
     const key = node.getAttribute("data-i18n");
-    let value = t(key);
+    let value = t(key === "rsvp.guests" && !CONFIG.maxGuests ? "rsvp.guestsOpen" : key);
     if (typeof value === "string") {
       node.textContent = value.replace("{name}", CONFIG.firstName).replace("{max}", CONFIG.maxGuests);
     }
@@ -2024,7 +2026,8 @@ function applyLanguage() {
   }
   $("#party-name").textContent = CONFIG.party.name;
   $("#party-addr").textContent = [CONFIG.party.address, formatTime(PARTY)].filter(Boolean).join(" · ");
-  $("#f-guests").max = CONFIG.maxGuests;
+  if (CONFIG.maxGuests) $("#f-guests").max = CONFIG.maxGuests;
+  else $("#f-guests").removeAttribute("max");
   $("#hashtag").textContent = CONFIG.hashtag || "";
   $("#hashtag").hidden = !CONFIG.hashtag;
   $("#hashtag-note").hidden = !CONFIG.hashtag;
@@ -2138,7 +2141,7 @@ function readForm() {
   return {
     name: (data.get("name") || "").toString().trim().slice(0, 80),
     attending: attending,
-    guests: attending === "si" ? Math.max(1, Math.min(CONFIG.maxGuests, Number(data.get("guests")) || 1)) : 0,
+    guests: attending === "si" ? Math.max(1, Math.min(CONFIG.maxGuests || Infinity, Math.floor(Number(data.get("guests"))) || 1)) : 0,
     song: (data.get("song") || "").toString().trim().slice(0, 120),
     message: message,
     hasMessage: message.length > 0,
